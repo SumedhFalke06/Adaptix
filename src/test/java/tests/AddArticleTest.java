@@ -53,6 +53,16 @@ public class AddArticleTest extends BaseTest {
     @Test(dependsOnMethods = "testLoginForAddArticle")
     public void testAddArticle() {
         try {
+            // Navigate to Add Article page
+            ExtentTestNGListener.getTest().log(Status.INFO, "Navigating to Add Article page");
+            logger.info("Navigating to Add Article page");
+            loginPage.clickFIBCTMenu();
+            loginPage.clickMaster();
+            loginPage.clickWorkorder();
+            loginPage.clickAddArticle();
+            ExtentTestNGListener.getTest().log(Status.INFO, "Navigated to Add Article page");
+            logger.info("Navigated to Add Article page");
+
             // Assume Add Article page is already loaded after login
             ExtentTestNGListener.getTest().log(Status.INFO, "Assuming Add Article page is loaded after login");
             logger.info("Assuming Add Article page is loaded after login");

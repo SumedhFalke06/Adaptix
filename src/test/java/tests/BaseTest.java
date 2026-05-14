@@ -7,9 +7,12 @@ import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
 import org.testng.annotations.AfterClass;
 import org.testng.annotations.BeforeClass;
+import org.testng.annotations.Listeners;
+import tests.listeners.ExtentTestNGListener;
 
 import java.time.Duration;
 
+@Listeners(ExtentTestNGListener.class)
 public class BaseTest {
     protected WebDriver driver;
     protected Logger logger = LogManager.getLogger(this.getClass());

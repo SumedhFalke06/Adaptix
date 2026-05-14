@@ -27,7 +27,7 @@ public class LoginPage extends BasePage {
     @FindBy(xpath = "//*[contains(text(), 'Master')]")
     WebElement master;
 
-    @FindBy(xpath = "//*[contains(text(), 'Add Article')]")
+    @FindBy(xpath = "(//*[name()='path'])[2]")
     WebElement addarticle;
 
     @FindBy(xpath = "//*[contains(text(), 'Work Order')]")

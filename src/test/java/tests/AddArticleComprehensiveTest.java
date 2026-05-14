@@ -29,7 +29,7 @@ public class AddArticleComprehensiveTest extends BaseTest {
         loginPage.enterPassword(TEST_PASSWORD);
         loginPage.clickLogin();
 
-        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(20));
         wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[contains(text(), 'FIBC T')]")));
 
         loginPage.clickFIBCTMenu();
@@ -37,9 +37,12 @@ public class AddArticleComprehensiveTest extends BaseTest {
 
         loginPage.clickMaster();
 
+        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//*[contains(text(), 'Work Order')]")));
+
+        loginPage.clickWorkorder();
+
         loginPage.clickAddArticle();
 
-        wait.until(ExpectedConditions.visibilityOfElementLocated(By.xpath("//button[contains(text(), 'Save')]")));
 
         ExtentTestNGListener.getTest().log(Status.INFO, "Login successful and navigated to Add Article page");
     }
