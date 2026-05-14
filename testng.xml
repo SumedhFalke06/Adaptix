@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<suite name="TestSuite" verbose="1">
+    <listeners>
+        <listener class-name="tests.listeners.ExtentTestNGListener"/>
+    </listeners>
+    <test name="AllTests">
+        <classes>
+            <class name="tests.LoginTest"/>
+            <class name="tests.AddArticleTest"/>
+            <class name="tests.AddArticleComprehensiveTest"/>
+        </classes>
+    </test>
+</suite>
