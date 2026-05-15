@@ -11,13 +11,6 @@ public class AddArticleTest extends BaseTest {
     LoginPage loginPage;
     AddArticlePage addArticlePage;
 
-    private static final String TEST_USERNAME = "neeraj.choudhary";
-    private static final String TEST_PASSWORD = "neeraj@2711";
-    private static final String TEST_ARTICLE_NAME = "Test Article";
-    private static final String TEST_ARTICLE_CODE = "ART001";
-    private static final String TEST_DESCRIPTION = "This is a test article for automation testing";
-    private static final String TEST_QUANTITY = "100";
-    private static final String TEST_PRICE = "999.99";
 
 
     @Test
@@ -30,8 +23,8 @@ public class AddArticleTest extends BaseTest {
         logger.info("Navigated to testing.adaptix.in");
 
 
-        loginPage.enterUsername(TEST_USERNAME);
-        loginPage.enterPassword(TEST_PASSWORD);
+        loginPage.enterUsername("neeraj.choudhary");
+        loginPage.enterPassword("neeraj@2711");
         loginPage.clickLogin();
         ExtentTestNGListener.getTest().log(Status.INFO, "Entered credentials and clicked login");
         logger.info("Clicked login button");
@@ -74,15 +67,8 @@ public class AddArticleTest extends BaseTest {
             // Fill all mandatory fields
             ExtentTestNGListener.getTest().log(Status.INFO, "Filling all mandatory fields");
             logger.info("Filling all mandatory fields");
-            addArticlePage.fillAllMandatoryFields(
-                TEST_ARTICLE_NAME,
-                TEST_ARTICLE_CODE,
-                TEST_DESCRIPTION,
-                TEST_QUANTITY,
-                TEST_PRICE
-            );
-            ExtentTestNGListener.getTest().log(Status.INFO, "All mandatory fields filled successfully");
-            logger.info("All mandatory fields filled successfully");
+
+
 
             // Upload file attachment
             ExtentTestNGListener.getTest().log(Status.INFO, "Uploading file attachment");

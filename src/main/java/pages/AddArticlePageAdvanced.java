@@ -1,9 +1,14 @@
 package pages;
 
 import base.BasePage;
+import org.openqa.selenium.Keys;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
 import org.openqa.selenium.support.FindBy;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+
+import java.time.Duration;
 
 public class AddArticlePageAdvanced extends BasePage {
 
@@ -11,302 +16,165 @@ public class AddArticlePageAdvanced extends BasePage {
         super(driver);
     }
 
+    @FindBy(xpath = "(//input[@id='805beaec-0ed4-4a44-9376-b9646b95d1c5'])[1]")
+    WebElement customerNameField;
 
-    @FindBy(name = "articleName")
+    @FindBy(xpath = "(//input[@id='ff955001-9119-44da-9b4a-b6f406f28f2c'])[1]")
     WebElement articleNameField;
 
-    @FindBy(name = "articleCode")
-    WebElement articleCodeField;
+    @FindBy(xpath = "(//div[@class='css-dsgrqj'])[3]")
+    WebElement articleTypeField;
 
-    @FindBy(name = "description")
-    WebElement descriptionField;
+    @FindBy(xpath = "(//div[@class='css-dsgrqj'])[4]")
+    WebElement productTypeFiels;
 
-    @FindBy(name = "quantity")
-    WebElement quantityField;
+    @FindBy(xpath = "(//input[@id='d707c99e-c1d7-447a-8235-c2f73d175241'])[1]")
+    WebElement panelTypeField;
 
-    @FindBy(name = "price")
-    WebElement priceField;
+    @FindBy(xpath = "(//input[@id='a824936c-d926-4e80-8df9-b29a1a73e6da'])[1]")
+    WebElement fibcTypeField;
 
-    @FindBy(xpath = "//input[@type='file']")
+    @FindBy(xpath = "(//input[@id='5f8cec66-3006-40c1-9ca3-2b960445f423'])[1]")
+    WebElement fibcGradeField;
+
+    @FindBy(xpath = "(//input[@id='0cbf5f51-4c4f-4a48-9446-4c854a99d396'])[1]")
+    WebElement safetyFactorField;
+
+    @FindBy(xpath = "(//input[@id='16cb0189-b386-4ffb-9c5c-92eea2825383'])[1]")
+    WebElement swlField;
+
+    @FindBy(xpath = "//*[@id=\"e2a74ab0-b9de-488a-a8ce-39f6a7677367\"]")
+    WebElement bagDimensionsField;
+
+    @FindBy(xpath = "(//input[@id='9f678c10-d780-4397-a789-c3dd0fe624e8'])[1]")
+    WebElement bagWeightField;
+
+    @FindBy(xpath = "(//input[@id='eb519dff-db9a-49b7-88ec-4eb30fba53e3'])[1]")
+    WebElement createDateField;
+
+    @FindBy(xpath = "(//input[@id='715187d9-a33e-4a1b-86d2-f7abde97ddd7'])[1]")
     WebElement fileUploadField;
 
-    @FindBy(xpath = "//button[contains(text(), 'Save')]")
+    @FindBy(xpath = "//button[contains(text(),'Submit')]")
     WebElement saveButton;
 
-    @FindBy(xpath = "//button[contains(text(), 'Cancel')] | //button[contains(text(), 'Reset')]")
-    WebElement cancelButton;
-
-
-    @FindBy(name = "category")
-    WebElement categoryDropdown;
-
-    @FindBy(name = "status")
-    WebElement statusDropdown;
-
-    @FindBy(xpath = "//div[contains(@class, 'success')] | //*[contains(text(), 'successfully')] | //*[contains(text(), 'Success')]")
+    @FindBy(xpath =
+            "//*[contains(text(),'Success')] | " +
+                    "//*[contains(text(),'successfully')]")
     WebElement successMessage;
 
-    @FindBy(xpath = "//div[contains(@class, 'error')] | //div[contains(@class, 'alert-danger')] | //*[contains(text(), 'Error')] | //*[contains(text(), 'error')]")
-    WebElement errorMessage;
+    public void selectDropdown(WebElement element, String value) {
 
-    @FindBy(xpath = "//span[contains(@class, 'error')] | //div[contains(@class, 'field-error')] | //*[contains(text(), 'required')] | //*[contains(text(), 'mandatory')]")
-    WebElement validationMessage;
+        wait.until(ExpectedConditions.elementToBeClickable(element));
 
+        element.click();
 
-    @FindBy(xpath = "//div[contains(text(), 'file')] | //*[contains(text(), 'format')] | //*[contains(text(), 'File')]")
-    WebElement fileErrorMessage;
+        Actions actions = new Actions(driver);
 
-    @FindBy(xpath = "//*[contains(text(), 'already exists')] | //*[contains(text(), 'duplicate')] | //*[contains(text(), 'Duplicate')]")
-    WebElement duplicateMessage;
+        actions.pause(Duration.ofSeconds(1))
+                .sendKeys(value)
+                .pause(Duration.ofSeconds(2))
+                .sendKeys(Keys.ARROW_DOWN)
+                .pause(Duration.ofSeconds(1))
+                .sendKeys(Keys.ENTER)
+                .build()
+                .perform();
 
+        logger.info("Selected value: " + value);
 
-    public void fillArticleName(String articleName) {
-        sendKeys(articleNameField, articleName);
-        logger.info("Filled article name: " + articleName);
+        try {
+            Thread.sleep(2000);
+        } catch (InterruptedException e) {
+            Thread.currentThread().interrupt();
+        }
     }
 
-    public void fillArticleCode(String articleCode) {
-        sendKeys(articleCodeField, articleCode);
-        logger.info("Filled article code: " + articleCode);
+    public void fillArticleName(String value) {
+        selectDropdown(articleNameField, value);
     }
 
-    public void fillDescription(String description) {
-        sendKeys(descriptionField, description);
-        logger.info("Filled description: " + description);
+    public void fillCustomerName(String value) {
+        selectDropdown(customerNameField, value);
     }
 
-    public void fillQuantity(String quantity) {
-        sendKeys(quantityField, quantity);
-        logger.info("Filled quantity: " + quantity);
+    public void fillArticleType(String value) {
+        selectDropdown(articleTypeField, value);
     }
 
-    public void fillPrice(String price) {
-        sendKeys(priceField, price);
-        logger.info("Filled price: " + price);
+    public void fillProductType(String value) {
+        selectDropdown(productTypeFiels, value);
     }
+
+    public void fillPanelType(String value) {
+        selectDropdown(panelTypeField, value);
+    }
+
+    public void fillFibcType(String value) {
+        selectDropdown(fibcTypeField, value);
+    }
+
+    public void fillFibcGrade(String value) {
+        selectDropdown(fibcGradeField, value);
+    }
+
+    public void fillSafetyFactor(String value) {
+        selectDropdown(safetyFactorField, value);
+    }
+
+    public void fillSwl(String value) {
+        selectDropdown(swlField, value);
+    }
+
+    public void fillBagDimensions(String value) {
+        selectDropdown(bagDimensionsField, value);
+
+        logger.info("Entered bag dimensions: " + value);
+    }
+
+    public void fillBagWeight(String value) {
+        selectDropdown(bagWeightField, value);
+
+        logger.info("Entered bag weight: " + value);
+    }
+
+//    public void fillCreateDate(String value) {
+//
+//
+//        createDateField.clear();
+//        createDateField.sendKeys(value);
+//
+//        logger.info("Entered create date: " + value);
+//    }
 
     public void uploadFile(String filePath) {
+
         fileUploadField.sendKeys(filePath);
+
         logger.info("Uploaded file: " + filePath);
     }
 
-
-    public void selectCategory(String categoryValue) {
-        click(categoryDropdown);
-        WebElement option = driver.findElement(org.openqa.selenium.By.xpath("//option[text()='" + categoryValue + "']"));
-        click(option);
-        logger.info("Selected category: " + categoryValue);
-    }
-
-    public void selectStatus(String statusValue) {
-        click(statusDropdown);
-        WebElement option = driver.findElement(org.openqa.selenium.By.xpath("//option[text()='" + statusValue + "']"));
-        click(option);
-        logger.info("Selected status: " + statusValue);
-    }
-
-
     public void clickSave() {
-        click(saveButton);
-        logger.info("Clicked Save button");
-    }
 
+        wait.until(ExpectedConditions.elementToBeClickable(saveButton));
+
+        saveButton.click();
+
+        logger.info("Clicked submit button");
+    }
 
     public boolean isSuccessMessageDisplayed() {
+
         try {
-            boolean isDisplayed = isDisplayed(successMessage);
-            if (isDisplayed) {
-                logger.info("Success message is displayed: " + getText(successMessage));
-            }
-            return isDisplayed;
+
+            wait.until(ExpectedConditions.visibilityOf(successMessage));
+
+            return successMessage.isDisplayed();
+
         } catch (Exception e) {
-            logger.warn("Success message not found: " + e.getMessage());
+
+            logger.error("Success message not displayed");
+
             return false;
-        }
-    }
-
-    public String getSuccessMessage() {
-        try {
-            return getText(successMessage);
-        } catch (Exception e) {
-            logger.error("Could not retrieve success message: " + e.getMessage());
-            return "";
-        }
-    }
-
-
-    public boolean isValidationMessageDisplayed() {
-        try {
-            boolean isDisplayed = isDisplayed(validationMessage);
-            if (isDisplayed) {
-                logger.info("Validation message is displayed: " + getText(validationMessage));
-            }
-            return isDisplayed;
-        } catch (Exception e) {
-            logger.warn("Validation message not found: " + e.getMessage());
-            return false;
-        }
-    }
-
-    public String getValidationMessage() {
-        try {
-            return getText(validationMessage);
-        } catch (Exception e) {
-            logger.error("Could not retrieve validation message: " + e.getMessage());
-            return "";
-        }
-    }
-
-
-    public void enterInvalidNumericData(String fieldName, String invalidData) {
-        WebElement field = null;
-        
-        if (fieldName.equalsIgnoreCase("quantity")) {
-            field = quantityField;
-        } else if (fieldName.equalsIgnoreCase("price")) {
-            field = priceField;
-        }
-        
-        if (field != null) {
-            field.clear();
-            field.sendKeys(invalidData);
-            logger.info("Entered invalid data in " + fieldName + ": " + invalidData);
-        }
-    }
-
-    public String getFieldValue(String fieldName) {
-        WebElement field = null;
-        
-        if (fieldName.equalsIgnoreCase("quantity")) {
-            field = quantityField;
-        } else if (fieldName.equalsIgnoreCase("price")) {
-            field = priceField;
-        } else if (fieldName.equalsIgnoreCase("articleCode")) {
-            field = articleCodeField;
-        }
-        
-        if (field != null) {
-            return field.getAttribute("value");
-        }
-        return "";
-    }
-
-
-    public boolean isFileErrorMessageDisplayed() {
-        try {
-            boolean isDisplayed = isDisplayed(fileErrorMessage);
-            if (isDisplayed) {
-                logger.info("File error message is displayed: " + getText(fileErrorMessage));
-            }
-            return isDisplayed;
-        } catch (Exception e) {
-            logger.warn("File error message not found: " + e.getMessage());
-            return false;
-        }
-    }
-
-    public String getFileErrorMessage() {
-        try {
-            return getText(fileErrorMessage);
-        } catch (Exception e) {
-            logger.error("Could not retrieve file error message: " + e.getMessage());
-            return "";
-        }
-    }
-
-
-    public boolean isDuplicateMessageDisplayed() {
-        try {
-            boolean isDisplayed = isDisplayed(duplicateMessage);
-            if (isDisplayed) {
-                logger.info("Duplicate validation message is displayed: " + getText(duplicateMessage));
-            }
-            return isDisplayed;
-        } catch (Exception e) {
-            logger.warn("Duplicate message not found: " + e.getMessage());
-            return false;
-        }
-    }
-
-    public String getDuplicateMessage() {
-        try {
-            return getText(duplicateMessage);
-        } catch (Exception e) {
-            logger.error("Could not retrieve duplicate message: " + e.getMessage());
-            return "";
-        }
-    }
-
-
-    public void enterSpecialCharacters(String fieldName, String specialChars) {
-        WebElement field = null;
-        
-        if (fieldName.equalsIgnoreCase("articleCode")) {
-            field = articleCodeField;
-        } else if (fieldName.equalsIgnoreCase("articleName")) {
-            field = articleNameField;
-        }
-        
-        if (field != null) {
-            field.clear();
-            field.sendKeys(specialChars);
-            logger.info("Entered special characters in " + fieldName + ": " + specialChars);
-        }
-    }
-
-
-    public boolean doesFieldAcceptInput(String fieldName) {
-        String fieldValue = getFieldValue(fieldName);
-        logger.info("Field " + fieldName + " current value: " + fieldValue);
-        return !fieldValue.isEmpty();
-    }
-
-
-    public void fillAllMandatoryFields(String articleName, String articleCode, String description, String quantity, String price) {
-        fillArticleName(articleName);
-        fillArticleCode(articleCode);
-        fillDescription(description);
-        fillQuantity(quantity);
-        fillPrice(price);
-        logger.info("All mandatory fields filled successfully");
-    }
-
-
-    public void clearAllFields() {
-        articleNameField.clear();
-        articleCodeField.clear();
-        descriptionField.clear();
-        quantityField.clear();
-        priceField.clear();
-        logger.info("All fields cleared");
-    }
-
-
-    public void clickCancel() {
-        click(cancelButton);
-        logger.info("Clicked Cancel button");
-    }
-
-
-    public boolean isErrorMessageDisplayed() {
-        try {
-            boolean isDisplayed = isDisplayed(errorMessage);
-            if (isDisplayed) {
-                logger.info("Error message is displayed: " + getText(errorMessage));
-            }
-            return isDisplayed;
-        } catch (Exception e) {
-            logger.warn("Error message not found: " + e.getMessage());
-            return false;
-        }
-    }
-
-    public String getErrorMessage() {
-        try {
-            return getText(errorMessage);
-        } catch (Exception e) {
-            logger.error("Could not retrieve error message: " + e.getMessage());
-            return "";
         }
     }
 }

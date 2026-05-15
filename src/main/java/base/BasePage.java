@@ -7,6 +7,7 @@ import org.openqa.selenium.WebElement;
 import org.openqa.selenium.support.PageFactory;
 import org.openqa.selenium.support.ui.WebDriverWait;
 import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.Select;
 import java.time.Duration;
 
 public class BasePage {
@@ -47,5 +48,26 @@ public class BasePage {
         String text = element.getText();
         logger.info("Retrieved text: " + text);
         return text;
+    }
+
+    protected void selectByVisibleText(WebElement element, String value) {
+        wait.until(ExpectedConditions.elementToBeClickable(element));
+        Select select = new Select(element);
+        select.selectByVisibleText(value);
+        logger.info("Selected value: " + value + " by visible text");
+    }
+
+    protected void selectByValue(WebElement element, String value) {
+        wait.until(ExpectedConditions.elementToBeClickable(element));
+        Select select = new Select(element);
+        select.selectByValue(value);
+        logger.info("Selected value: " + value + " by attribute value");
+    }
+
+    protected void selectByIndex(WebElement element, int index) {
+        wait.until(ExpectedConditions.elementToBeClickable(element));
+        Select select = new Select(element);
+        select.selectByIndex(index);
+        logger.info("Selected option at index: " + index);
     }
 }
